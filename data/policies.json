@@ -1,0 +1,17 @@
+{
+    "1": {
+        "id": "1",
+        "title": "Data Privacy Policy",
+        "content": "This policy outlines our commitment to protecting personal data..."
+    },
+    "2": {
+        "id": "2",
+        "title": "Responsible AI Usage Guidelines",
+        "content": "Guidelines for the ethical and responsible development and deployment of AI systems..."
+    },
+    "3": {
+        "id": "3",
+        "title": "Information Security Policy",
+        "content": "Comprehensive measures to ensure the confidentiality, integrity, and availability of information assets..."
+    }
+}

@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}My Policies{% endblock %}
+{% block content %}
+    <h2>Your Policies</h2>
+    {% if policies %}
+        <ul class="policy-list">
+            {% for policy in policies %}
+                <li>
+                    <h3>{{ policy.title }}</h3>
+                    <p>{{ policy.content | truncate(150, True, '...') }}</p>
+                    {% if policy.acknowledged %}
+                        <p class="acknowledged">Acknowledged on: {{ policy.acknowledgement_date }}</p>
+                    {% else %}
+                        <a href="{{ url_for('acknowledge_policy', policy_id=policy.id) }}" class="button">Read and Acknowledge</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No policies available yet.</p>
+    {% endif %}
+{% endblock %}

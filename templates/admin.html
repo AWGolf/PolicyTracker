@@ -1,0 +1,86 @@
+{% extends "layout.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+    <h2>Admin Panel</h2>
+
+    <section>
+        <h3>Manage Policies</h3>
+        <form method="POST" action="{{ url_for('admin_add_policy') }}" class="add-policy-form">
+            <h4>Add New Policy</h4>
+            <div class="form-group">
+                <label for="title">Policy Title:</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="content">Policy Content:</label>
+                <textarea id="content" name="content" rows="8" required></textarea>
+            </div>
+            <button type="submit">Add Policy</button>
+        </form>
+
+        <h4>Existing Policies</h4>
+        {% if policies %}
+            <ul class="policy-list">
+                {% for policy in policies %}
+                    <li>
+                        <strong>{{ policy.title }}</strong> (ID: {{ policy.id }})
+                        <form method="POST" action="{{ url_for('admin_delete_policy', policy_id=policy.id) }}" style="display:inline;">
+                            <button type="submit" class="button button-danger" onclick="return confirm('Are you sure you want to delete this policy?')">Delete</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No policies have been added yet.</p>
+        {% endif %}
+    </section>
+
+    <section>
+        <h3>Compliance Audit</h3>
+        {% if compliance_data %}
+            <table class="compliance-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Acknowledged Policies</th>
+                        <th>Pending Policies</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user_compliance in compliance_data %}
+                        <tr>
+                            <td>
+                                {{ user_compliance.username }}
+                                {% if user_compliance.is_admin %} (Admin) {% endif %}
+                            </td>
+                            <td>
+                                {% if user_compliance.acknowledged_policies %}
+                                    <ul>
+                                        {% for ack_policy in user_compliance.acknowledged_policies %}
+                                            <li>{{ ack_policy.title }} ({{ ack_policy.timestamp }})</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    None
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user_compliance.pending_policies %}
+                                    <ul>
+                                        {% for pending_policy in user_compliance.pending_policies %}
+                                            <li>{{ pending_policy }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    All policies acknowledged!
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No user data or acknowledgements to display.</p>
+        {% endif %}
+    </section>
+{% endblock %}

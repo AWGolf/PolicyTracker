@@ -1,0 +1,18 @@
+{
+    "admin": {
+        "password": "admin_password",
+        "is_admin": true
+    },
+    "john.doe": {
+        "password": "password123",
+        "is_admin": false
+    },
+    "jane.smith": {
+        "password": "securepwd",
+        "is_admin": false
+    },
+    "marita.rose": {
+        "password": "Zignal47@sunflower",
+        "is_admin": false
+    }
+}

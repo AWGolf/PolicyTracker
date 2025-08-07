@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}Acknowledge Policy{% endblock %}
+{% block content %}
+    <h2>Acknowledge Policy: {{ policy.title }}</h2>
+    <div class="policy-content">
+        <p>{{ policy.content }}</p>
+    </div>
+    <form method="POST" action="{{ url_for('acknowledge_policy', policy_id=policy.id) }}">
+        <p>By clicking "Acknowledge", you confirm that you have read and understood this policy.</p>
+        <button type="submit" class="button">Acknowledge Policy</button>
+    </form>
+    <p><a href="{{ url_for('policies') }}">Back to Policies</a></p>
+{% endblock %}
